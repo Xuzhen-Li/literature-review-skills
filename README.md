@@ -2,9 +2,9 @@
 
 # literature-review-skills
 
-This collection of skills works across different AI agents and guides a researcher from a rough topic to a review manuscript and through revision, with every claim tied to a source the project actually holds. The skills follow public reporting practices (PRISMA 2020, PRISMA-S, Cochrane Handbook chapter 4, JBI scoping guidance, ICMJE, and COPE) and the official workflows of PubMed, Web of Science, Scopus, Zotero, Unpaywall, Crossref, and RightsLink. The agent stops at human gates, and it does not invent citations.
+A set of skills for AI agents that takes a researcher from a rough topic to a review manuscript and through revision. Every claim in the draft is tied to a source the project actually holds, or stays marked `[NEEDS SOURCE]`. The skills follow PRISMA 2020, PRISMA-S and the Cochrane Handbook chapters on searching and reporting.
 
-This suite is meant for researchers writing a narrative, systematic, scoping, or umbrella review who want a repeatable folder layout and an agent that will not skip eligibility criteria, search reporting, or permissions.
+It is for researchers writing a narrative, systematic, scoping or umbrella review who want a repeatable folder layout and an agent that stops at eligibility criteria, search reporting and permissions.
 
 ## Quick start
 
@@ -122,6 +122,30 @@ To check that everything works locally, run the repository's test suite:
 python3 -m pytest
 ```
 
+
+### Plugin Installation
+
+If you prefer installing through a plugin system, a plugin is simply an add-on that gives a program new abilities, and a marketplace file is a small directory file that tells the program how to load it. Claude Code uses the `.claude-plugin/` layout and reads `.claude-plugin/marketplace.json`. To install it, type these two commands directly in the Claude Code chat box:
+
+```text
+/plugin marketplace add Xuzhen-Li/literature-review-skills
+/plugin install literature-review-skills@literature-review-skills
+```
+
+Tools that support the Agent Plugins standard use the root `plugin.json` package instead, and Codex reads `.agents/plugins/marketplace.json`. To install for Codex, open a terminal (a text window where you type commands directly to your computer, called Terminal on macOS or PowerShell on Windows) and run the command below. After that, finish installing the plugin by typing `/plugins` in the Codex chat box:
+
+```bash
+codex plugin marketplace add Xuzhen-Li/literature-review-skills
+```
+
+This repository does not include a Cursor marketplace file, so for Cursor you will clone it instead (cloning just means downloading an exact copy of a folder from the internet to your computer). Open Terminal on macOS or PowerShell on Windows and run:
+
+```bash
+git clone https://github.com/Xuzhen-Li/literature-review-skills $HOME/.cursor/plugins/local/literature-review-skills
+```
+
+Keep in mind that a symlink (a shortcut file pointing to another folder on your computer) placed inside `plugins/local` will be skipped if it points elsewhere, so make sure you copy or clone the folder directly into that location.
+
 ## PRISMA 2020 flow diagram
 
 This script draws a PRISMA 2020 flow diagram (the standard chart showing how many records, reports, and studies move through Identification, Screening, and Included in a systematic review) and saves it as both SVG and PDF files. You pass in a `.json` or `.csv` file with your counts, and you can inspect an example JSON file inside `skills/literature-screening/references/prisma_flow_examples/`. The script outputs `<stem>.svg` and `<stem>.pdf`, or you can add `--check` to verify that all the numbers add up without generating the images. To try it out, open a terminal in the repository root (the folder containing the `skills/` directory) and run the commands below:
@@ -180,26 +204,3 @@ This suite does not replace the authors' responsibility for the review, for chec
 ## License
 
 MIT. Copyright (c) 2026 Xuzhen Li. See [LICENSE](LICENSE).
-
-## Plugin Installation
-
-If you prefer installing through a plugin system, a plugin is simply an add-on that gives a program new abilities, and a marketplace file is a small directory file that tells the program how to load it. Claude Code uses the `.claude-plugin/` layout and reads `.claude-plugin/marketplace.json`. To install it, type these two commands directly in the Claude Code chat box:
-
-```text
-/plugin marketplace add Xuzhen-Li/literature-review-skills
-/plugin install literature-review-skills@literature-review-skills
-```
-
-Tools that support the Agent Plugins standard use the root `plugin.json` package instead, and Codex reads `.agents/plugins/marketplace.json`. To install for Codex, open a terminal (a text window where you type commands directly to your computer, called Terminal on macOS or PowerShell on Windows) and run the command below. After that, finish installing the plugin by typing `/plugins` in the Codex chat box:
-
-```bash
-codex plugin marketplace add Xuzhen-Li/literature-review-skills
-```
-
-This repository does not include a Cursor marketplace file, so for Cursor you will clone it instead (cloning just means downloading an exact copy of a folder from the internet to your computer). Open Terminal on macOS or PowerShell on Windows and run:
-
-```bash
-git clone https://github.com/Xuzhen-Li/literature-review-skills $HOME/.cursor/plugins/local/literature-review-skills
-```
-
-Keep in mind that a symlink (a shortcut file pointing to another folder on your computer) placed inside `plugins/local` will be skipped if it points elsewhere, so make sure you copy or clone the folder directly into that location.

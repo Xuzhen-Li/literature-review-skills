@@ -2,9 +2,9 @@
 
 # literature-review-skills
 
-这套技能不绑定某一款特定的 AI 代理，能陪你从一个还很模糊的选题开始，一步步完成综述初稿直到返修，而且每一条论点都对应项目里实际保存的文献来源。技能里内置了公开的报告规范（PRISMA 2020、PRISMA-S、Cochrane 手册第 4 章、JBI 范围指南、ICMJE、COPE），以及 PubMed、Web of Science、Scopus、Zotero、Unpaywall、Crossref 和 RightsLink 的官方流程。代理会在每个人工确认节点停下来等你拍板，绝不编造引用。
+一套给 AI 代理用的技能，带研究者从粗略选题走到综述稿，并完成返修。草稿里的每条论点都对应项目实际保存的来源，否则保持标记 `[NEEDS SOURCE]`。技能遵循 PRISMA 2020、PRISMA-S 和 Cochrane 手册中关于检索与报告的章节。
 
-如果你正在写叙述性综述、系统性综述、范围综述或伞形综述，希望有一套可以复用的文件夹结构，并且需要一个不会跳过纳排标准、检索报告或权限申请的代理，这套技能就是为你准备的。
+适合正在写叙述性综述、系统性综述、范围综述或伞形综述，并希望有可复用的文件夹结构、以及会在纳排标准、检索报告和权限处停下来的代理的研究者。
 
 ## 快速开始
 
@@ -122,6 +122,30 @@ bash install.sh --target all --mode link
 python3 -m pytest
 ```
 
+
+### 插件安装
+
+如果你更习惯用插件方式安装，先简单说两个概念：插件就是给程序加新功能的附加组件，而市场文件就是一份清单，告诉程序怎么识别和使用这个插件。Claude Code 采用 `.claude-plugin/` 打包格式，并读取 `.claude-plugin/marketplace.json` 文件。直接在 Claude Code 的聊天框里输入下面两条命令即可：
+
+```text
+/plugin marketplace add Xuzhen-Li/literature-review-skills
+/plugin install literature-review-skills@literature-review-skills
+```
+
+支持 Agent Plugins 标准的工具使用根目录的 `plugin.json` 打包格式，其中 Codex 读取的是 `.agents/plugins/marketplace.json` 文件。下面会用到终端，也就是一个能直接打字向电脑发指令的文本窗口。请打开 macOS 的「终端」或 Windows 的 PowerShell，输入下面这条命令为 Codex 添加市场来源，然后再回到 Codex 的聊天框里输入 `/plugins` 完成插件安装：
+
+```bash
+codex plugin marketplace add Xuzhen-Li/literature-review-skills
+```
+
+本仓库没有提供 Cursor 的市场文件，所以 Cursor 用户需要直接把仓库克隆到本地（克隆就是把网上的整个文件夹原样下载一份到你电脑里）。打开 macOS 的「终端」或 Windows 的 PowerShell，输入下面这条命令：
+
+```bash
+git clone https://github.com/Xuzhen-Li/literature-review-skills $HOME/.cursor/plugins/local/literature-review-skills
+```
+
+最后提醒一句，符号链接是指向电脑上另一个文件夹的快捷方式文件。放在 `plugins/local` 下面、指向别处的符号链接会被直接跳过，所以一定要把文件直接复制或克隆到那个目录里。
+
 ## 项目文件夹
 
 运行 `review-project-setup` 后，它会帮你建好下面这套项目文件夹结构：
@@ -167,26 +191,3 @@ python3 -m pytest
 ## 许可证
 
 MIT. Copyright (c) 2026 Xuzhen Li. See [LICENSE](LICENSE).
-
-## 插件安装
-
-如果你更习惯用插件方式安装，先简单说两个概念：插件就是给程序加新功能的附加组件，而市场文件就是一份清单，告诉程序怎么识别和使用这个插件。Claude Code 采用 `.claude-plugin/` 打包格式，并读取 `.claude-plugin/marketplace.json` 文件。直接在 Claude Code 的聊天框里输入下面两条命令即可：
-
-```text
-/plugin marketplace add Xuzhen-Li/literature-review-skills
-/plugin install literature-review-skills@literature-review-skills
-```
-
-支持 Agent Plugins 标准的工具使用根目录的 `plugin.json` 打包格式，其中 Codex 读取的是 `.agents/plugins/marketplace.json` 文件。下面会用到终端，也就是一个能直接打字向电脑发指令的文本窗口。请打开 macOS 的「终端」或 Windows 的 PowerShell，输入下面这条命令为 Codex 添加市场来源，然后再回到 Codex 的聊天框里输入 `/plugins` 完成插件安装：
-
-```bash
-codex plugin marketplace add Xuzhen-Li/literature-review-skills
-```
-
-本仓库没有提供 Cursor 的市场文件，所以 Cursor 用户需要直接把仓库克隆到本地（克隆就是把网上的整个文件夹原样下载一份到你电脑里）。打开 macOS 的「终端」或 Windows 的 PowerShell，输入下面这条命令：
-
-```bash
-git clone https://github.com/Xuzhen-Li/literature-review-skills $HOME/.cursor/plugins/local/literature-review-skills
-```
-
-最后提醒一句，符号链接是指向电脑上另一个文件夹的快捷方式文件。放在 `plugins/local` 下面、指向别处的符号链接会被直接跳过，所以一定要把文件直接复制或克隆到那个目录里。
